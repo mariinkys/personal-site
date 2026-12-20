@@ -9,8 +9,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource/shippori-mincho": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.8",
+    "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"
   }
 }

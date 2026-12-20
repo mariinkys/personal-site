@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+  icon?: IconName;
+  variant?: "primary" | "secondary";
+  size?: "sm" | "md";
+  external?: boolean;
+  compact?: boolean;
+}
+
+const {
+  icon,
+  variant = "secondary",
+  size = "md",
+  external = false,
+  compact = false,
+  class: className,
+  ...attrs
+} = Astro.props;
+---
+
+<a
+  {...attrs}
+  target={external ? "_blank" : undefined}
+  rel={attrs.rel ?? (external ? "noopener noreferrer" : undefined)}
+  class:list={[
+    "inline-flex items-center gap-2 rounded-full font-medium whitespace-nowrap transition-colors duration-150",
+    size === "md" ? "h-10 px-4 text-sm" : "h-8 px-3 text-[0.8125rem]",
+    variant === "primary"
+      ? "bg-ai text-paper hover:bg-ink"
+      : "border border-rule text-ink hover:border-ink/30 hover:bg-ink/4",
+    compact && "max-sm:w-10 max-sm:justify-center max-sm:px-0",
+    className,
+  ]}
+>
+  {icon && (
+    <Icon
+      name={icon}
+      class:list={[
+        size === "md" ? "size-4" : "size-3.5",
+        variant === "secondary" && !compact && "text-muted",
+      ]}
+    />
+  )}
+  <span class:list={[compact && "max-sm:sr-only"]}>
+    <slot />
+  </span>
+</a>
