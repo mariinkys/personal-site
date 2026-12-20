@@ -1,123 +1,253 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
 import ProjectCard from "../components/ProjectCard.astro";
+import Button from "../components/Button.astro";
+import profileImage from "../assets/me.jpg";
+import type { IconName } from "../components/Icon.astro";
+
+const email = "kysdev.owjga@aleeas.com";
+
+const socials: { label: string; href: string; rel: string; icon: IconName }[] =
+  [
+    {
+      label: "GitHub",
+      href: "https://github.com/mariinkys",
+      rel: "noopener noreferrer",
+      icon: "github",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/alexmarinliebana/",
+      rel: "noopener noreferrer",
+      icon: "linkedin",
+    },
+    {
+      label: "Mastodon",
+      href: "https://mastodon.social/@mariinkys",
+      rel: "noopener noreferrer me",
+      icon: "mastodon",
+    },
+    {
+      label: "Buy me a coffee",
+      href: "https://www.buymeacoffee.com/mariinkys",
+      rel: "noopener noreferrer me",
+      icon: "coffee",
+    },
+  ];
+
+const raw = "https://raw.githubusercontent.com/mariinkys";
+
+const groups = [
+  {
+    title: "Desktop",
+    note: "Native apps, mostly for Linux.",
+    projects: [
+      {
+        name: "Oboete",
+        description: "A flashcards application for the COSMIC™ desktop.",
+        language: "Rust / libcosmic",
+        repo: "https://github.com/mariinkys/oboete",
+        flathub: "https://flathub.org/en/apps/dev.mariinkys.Oboete",
+        iconUrl: `${raw}/oboete/refs/heads/main/resources/icons/hicolor/scalable/apps/icon.svg`,
+      },
+      {
+        name: "StarryDex",
+        description: "A Pokédex application for the COSMIC™ desktop.",
+        language: "Rust / libcosmic",
+        repo: "https://github.com/mariinkys/starrydex",
+        flathub: "https://flathub.org/en/apps/dev.mariinkys.StarryDex",
+        iconUrl: `${raw}/starrydex/refs/heads/main/resources/icons/hicolor/scalable/apps/icon.svg`,
+      },
+      {
+        name: "Cedilla",
+        description: "A markdown text editor for the COSMIC™ desktop.",
+        language: "Rust / libcosmic",
+        repo: "https://github.com/mariinkys/cedilla",
+        flathub: "https://flathub.org/en/apps/dev.mariinkys.Cedilla",
+        iconUrl: `${raw}/cedilla/refs/heads/main/resources/icons/hicolor/scalable/apps/icon.svg`,
+      },
+      {
+        name: "Clockode",
+        description: "A simple TOTP client (2FA codes) with KeePass storage.",
+        language: "Rust / Iced",
+        repo: "https://github.com/mariinkys/clockode",
+        flathub: "https://flathub.org/en/apps/dev.mariinkys.Clockode",
+        iconUrl: `${raw}/clockode/refs/heads/main/resources/icons/hicolor/scalable/apps/icon.svg`,
+      },
+      {
+        name: "MenuMaker",
+        description:
+          "A desktop app for designing single-page restaurant menus.",
+        language: "Rust / Slint",
+        repo: "https://github.com/mariinkys/menu-maker",
+        releases: "https://github.com/mariinkys/menu-maker/releases",
+        iconUrl: `${raw}/menu-maker/refs/heads/main/resources/icons/hicolor/scalable/apps/icon.svg`,
+      },
+    ],
+  },
+  {
+    title: "Android",
+    projects: [
+      {
+        name: "Kantan",
+        description: "A Japanese dictionary and learning tool for Android.",
+        language: "Kotlin",
+        repo: "https://github.com/mariinkys/kantan",
+        iconUrl: `${raw}/kantan/refs/heads/main/resources/icons/icon-scalable.svg`,
+      },
+      {
+        name: "OpenPillReminder",
+        description: "An open-source birth control pill tracker for Android.",
+        language: "Kotlin",
+        repo: "https://github.com/mariinkys/OpenPillReminder",
+        fdroid: "https://f-droid.org/packages/dev.mariinkys.OpenPillReminder",
+        iconUrl: `${raw}/OpenPillReminder/refs/heads/main/resources/icons/icon-scalable.svg`,
+      },
+    ],
+  },
+  {
+    title: "Web",
+    projects: [
+      {
+        name: "Delphinus",
+        description:
+          "A flashcard generator for Chinese and Japanese vocabulary.",
+        language: "Rust / Leptos",
+        repo: "https://github.com/mariinkys/delphinus",
+        demo: "https://delphinus.mariinkys.dev/",
+        iconUrl: `${raw}/delphinus/refs/heads/main/assets/android-chrome-512x512.png`,
+      },
+      {
+        name: "Socios Peix",
+        description:
+          "A web application to manage the members of a hotel in Spain.",
+        language: "Rust / Vue",
+        repo: "https://github.com/mariinkys/sociosPeix",
+        iconUrl: `${raw}/sociosPeix/refs/heads/main/frontend/src/assets/icon.png`,
+      },
+    ],
+  },
+];
+
+const contributions = [
+  { name: "Iced", href: "https://github.com/iced-rs/iced" },
+  { name: "libcosmic", href: "https://github.com/pop-os/libcosmic" },
+  { name: "Frostmark", href: "https://github.com/Mrmayman/frostmark" },
+  {
+    name: "create-tauri-app",
+    href: "https://github.com/tauri-apps/create-tauri-app",
+  },
+];
 ---
 
 <Layout>
-    <div class="flex flex-col gap-5 text-gray-900 dark:text-gray-100">
-        <section class="max-w-2xl m-auto flex flex-col gap-5">
-            <h1 class="text-6xl font-bold text-center">ALEX MARÍN</h1>
-            <h2 class="text-center text-3xl">Software Developer</h2>
-            <p
-                class="w-full text-justify leading-relaxed tracking-normal text-gray-700 dark:text-gray-300"
-            >
-                Hi, I’m a software developer with a background in consulting and
-                hands-on experience in .NET, Blazor, Java, Vue... I have a degree 
-                in East Asian Studies and like contributing to open-source projects, 
-                particularly those built with Rust.
-            </p>
-        </section>
-        <section class="max-w-6xl m-auto flex flex-col gap-5">
-            <h2 class="text-center text-3xl">
-                Personal Projects (Open Source)
-            </h2>
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                <ProjectCard
-                    name="Oboete"
-                    description="A flashcards application for the COSMIC™ desktop. (Available on Flathub)"
-                    language="Rust"
-                    repo="https://github.com/mariinkys/oboete"
-                    flathub="https://flathub.org/en/apps/dev.mariinkys.Oboete"
-                    iconUrl="https://raw.githubusercontent.com/mariinkys/oboete/refs/heads/main/resources/icons/hicolor/scalable/apps/icon.svg"
-                />
-
-                <ProjectCard
-                    name="StarryDex"
-                    description="A Pokédex application for the COSMIC™ desktop. (Available on Flathub)"
-                    language="Rust"
-                    repo="https://github.com/mariinkys/starrydex"
-                    flathub="https://flathub.org/en/apps/dev.mariinkys.StarryDex"
-                    iconUrl="https://raw.githubusercontent.com/mariinkys/starrydex/refs/heads/main/resources/icons/hicolor/scalable/apps/icon.svg"
-                />
-
-                <ProjectCard
-                    name="Cedilla"
-                    description="A markdown text editor for the COSMIC™ desktop. (Available on Flathub)"
-                    language="Rust"
-                    repo="https://github.com/mariinkys/cedilla"
-                    flathub="https://flathub.org/en/apps/dev.mariinkys.Cedilla"
-                    iconUrl="https://raw.githubusercontent.com/mariinkys/cedilla/refs/heads/main/resources/icons/hicolor/scalable/apps/icon.svg"
-                />
-
-                <ProjectCard
-                    name="Clockode"
-                    description="TOTP client made with Iced. (Available on Flathub)"
-                    language="Rust"
-                    repo="https://github.com/mariinkys/clockode"
-                    flathub="https://flathub.org/en/apps/dev.mariinkys.Clockode"
-                    iconUrl="https://raw.githubusercontent.com/mariinkys/clockode/refs/heads/main/resources/icons/hicolor/scalable/apps/icon.svg"
-                />
-
-                <ProjectCard
-                    name="OpenPillReminder"
-                    description="OpenPillReminder is an open-source lady pill tracker for Android."
-                    language="Kotlin"
-                    repo="https://github.com/mariinkys/OpenPillReminder"
-                    iconUrl="https://raw.githubusercontent.com/mariinkys/OpenPillReminder/refs/heads/main/resources/icons/icon-scalable.svg"
-                />
-
-                <ProjectCard
-                    name="Kantan"
-                    description="Kantan is an open-source Japanese dictionary and learning tool for Android."
-                    language="Kotlin"
-                    repo="https://github.com/mariinkys/kantan"
-                    iconUrl="https://raw.githubusercontent.com/mariinkys/kantan/refs/heads/main/resources/icons/icon-scalable.svg"
-                />
-
-                <ProjectCard
-                    name="Delphinus"
-                    description="Software that allows you to easily generate Japanese or Chinese vocabulary flashcards that can be imported into Quizlet, Vaia or Anki. Now with OCR support."
-                    language="Rust"
-                    repo="https://github.com/mariinkys/delphinus"
-                    demo="https://delphinus.mariinkys.dev/"
-                    iconUrl="https://raw.githubusercontent.com/mariinkys/delphinus/refs/heads/main/assets/android-chrome-512x512.png"
-                />
-
-                <ProjectCard
-                    name="Socios Peix"
-                    description="Web application to manage members of a specific hotel in Spain. It features a Rust microservice to OCR some PDF files..."
-                    language="Rust / Vue"
-                    repo="https://github.com/mariinkys/sociosPeix"
-                    iconUrl="https://raw.githubusercontent.com/mariinkys/sociosPeix/refs/heads/main/frontend/src/assets/icon.png"
-                />
-
-                <ProjectCard
-                    name="Cocookies"
-                    description="A self-hostable recipe manager. With AI recipe completion and more!"
-                    language="Rust / Vue"
-                    repo="https://github.com/mariinkys/cocookies"
-                    iconUrl="https://raw.githubusercontent.com/mariinkys/cocookies/refs/heads/main/frontend/src/assets/icon.png"
-                />
-            </div>
-            <div class="w-full">
-                <p
-                    class="w-full text-center text-gray-600 dark:text-gray-400 mb-0"
-                >
-                    I also have some other open-source and closed-source
-                    projects that I don't showcase here.
-                </p>
-                <div class="w-full flex gap-2 justify-center">
-                    <p class="text-gray-600 dark:text-gray-400">
-                        Remember to check my:
-                    </p>
-                    <a
-                        href="https://github.com/mariinkys"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-blue-600">GitHub</a
-                    >
-                </div>
-            </div>
-        </section>
+  <section class="pt-10 pb-24 sm:pt-20 sm:pb-32">
+    <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between">
+      <h1 class="text-[clamp(3.5rem,13vw,7.5rem)] leading-[0.88] font-extrabold tracking-[-0.045em]">
+        Alex
+        <br />
+        Marín
+      </h1>
+      <Image
+        src={profileImage}
+        alt="Portrait of Alex Marín"
+        width={320}
+        height={320}
+        loading="eager"
+        class="size-24 shrink-0 rounded-full object-cover sm:mt-2 sm:size-36"
+      />
     </div>
+
+    <div class="max-w-xl">
+      <p class="mt-10 text-xl font-medium tracking-tight sm:text-2xl">
+        Software developer in Barcelona, currently at Indra.
+      </p>
+      <p class="mt-4 leading-relaxed text-muted sm:text-lg">
+        I have a background in consulting and hands-on experience with .NET,
+        Blazor, Java and Vue. I also hold a degree in East Asian Studies, and in
+        my free time I contribute to open-source projects, especially ones
+        written in Rust.
+      </p>
+    </div>
+
+    <div class="mt-9 flex flex-wrap gap-2">
+      <Button href={`mailto:${email}`} icon="mail" variant="primary">
+        Email me
+      </Button>
+      {socials.map(({ label, href, rel, icon }) => (
+        <Button
+          href={href}
+          icon={icon}
+          rel={rel}
+          title={label}
+          external
+          compact
+        >
+          {label}
+        </Button>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="projects">
+    <div class="mb-12 max-w-xl">
+      <h2 id="projects" class="text-3xl font-bold tracking-tight">
+        Open-source projects
+      </h2>
+      <p class="mt-3 text-muted">
+        Things I build and maintain in my own time. There are more, including
+        some closed-source work, on{" "}
+        <a
+          class="link"
+          href="https://github.com/mariinkys"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          my GitHub
+        </a>
+        .
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-16">
+      {groups.map((group) => (
+        <div class="grid gap-6 md:grid-cols-[11rem_1fr] md:gap-10">
+          <div>
+            <h3 class="font-semibold">{group.title}</h3>
+            {group.note && <p class="mt-1 text-sm text-muted">{group.note}</p>}
+          </div>
+          <ul>
+            {group.projects.map((p) => (
+              <ProjectCard {...p} />
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="grid gap-6 md:grid-cols-[11rem_1fr] md:gap-10">
+        <h3 class="font-semibold">Contributions</h3>
+        <p class="max-w-[60ch] leading-relaxed text-muted">
+          I've also contributed to other open-source projects, such as{" "}
+          {contributions.map((c, i) => (
+            <>
+              <a
+                class="link text-ink"
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {c.name}
+              </a>
+              {i < contributions.length - 1 ? ", " : " and more."}
+            </>
+          ))}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <a rel="me" href="https://mastodon.social/@mariinkys" hidden>
+    Mastodon
+  </a>
 </Layout>

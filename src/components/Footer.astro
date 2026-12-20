@@ -1,0 +1,13 @@
+---
+const email = "kysdev.owjga@aleeas.com";
+const year = new Date().getFullYear();
+---
+
+<footer class="mx-auto mt-28 w-full max-w-4xl px-6">
+	<div
+		class="flex flex-col gap-2 border-t border-rule py-8 text-sm text-muted sm:flex-row sm:justify-between"
+	>
+		<p>© {year} Alex Marín</p>
+		<a class="link w-fit" href={`mailto:${email}`}>{email}</a>
+	</div>
+</footer>

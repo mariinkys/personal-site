@@ -1,54 +1,46 @@
 ---
+import "@fontsource-variable/schibsted-grotesk/wght.css";
+import "@fontsource-variable/schibsted-grotesk/wght-italic.css";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Alex Marín",
+	description = "Alex Marín, software developer in Barcelona. Open-source apps for the Linux desktop and Android, written mostly in Rust.",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Alex Marín</title>
-		<meta name="description" content="alex marín personal page" />
-		<meta
-			name="keywords"
-			content="Alex Marín, personal website, portfolio, developer"
-		/>
+		<title>{title}</title>
+		<meta name="description" content={description} />
 		<meta name="author" content="Alex Marín" />
 		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)" />
 
-		<meta property="og:title" content="Alex Marín" />
-		<meta property="og:description" content="Alex Marín personal page" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://mariinkys.dev" />
+		<meta property="og:url" content={canonical} />
+		<link rel="canonical" href={canonical} />
 
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-			rel="stylesheet"
-		/>
-
-		<link rel="canonical" href="https://mariinkys.dev" />
-		<link
-			rel="apple-touch-icon"
-			sizes="180x180"
-			href="/apple-touch-icon.png"
-		/>
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="32x32"
-			href="/favicon-32x32.png"
-		/>
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="16x16"
-			href="/favicon-16x16.png"
-		/>
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
 
 		<script is:inline type="application/ld+json">
@@ -57,37 +49,25 @@ import Header from "../components/Header.astro";
 				"@type": "Person",
 				"name": "Alex Marín",
 				"url": "https://mariinkys.dev",
-				"sameAs": ["https://www.linkedin.com/in/alexmarinliebana/"]
+				"jobTitle": "Software Developer",
+				"sameAs": [
+					"https://www.linkedin.com/in/alexmarinliebana/",
+					"https://github.com/mariinkys",
+					"https://mastodon.social/@mariinkys"
+				]
 			}
 		</script>
 	</head>
-	<body
-		class="bg-fixed bg-linear-to-br
-         from-blue-50 via-white to-indigo-100
-    	dark:from-gray-950 dark:via-gray-900 dark:to-gray-800
-         text-gray-900 dark:text-gray-100
-         transition-colors duration-300"
-	>
+	<body class="min-h-dvh flex flex-col">
 		<a
-			rel="me"
-			href="https://mastodon.social/@mariinkys"
-			style="display: none;">Mastodon</a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:bg-paper focus:px-3 focus:py-2"
+			>Skip to content</a
 		>
 		<Header />
-		<div class="p-4">
+		<main id="main" class="mx-auto w-full max-w-4xl flex-1 px-6">
 			<slot />
-		</div>
+		</main>
+		<Footer />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-		font-family: "Montserrat", sans-serif;
-		font-optical-sizing: auto;
-		font-style: normal;
-	}
-</style>

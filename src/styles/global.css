@@ -1,1 +1,67 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Shippori Mincho";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("@fontsource/shippori-mincho/files/shippori-mincho-115-500-normal.woff2") format("woff2");
+  unicode-range: U+771F;
+}
+
+@font-face {
+  font-family: "Shippori Mincho";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("@fontsource/shippori-mincho/files/shippori-mincho-66-500-normal.woff2") format("woff2");
+  unicode-range: U+51DC;
+}
+
+@theme {
+  --color-paper: #f4f5f2;
+  --color-ink: #1a1d23;
+  --color-muted: #5e6570;
+  --color-rule: #dcdfe3;
+  --color-ai: #2b4c7e;
+
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mincho: "Shippori Mincho", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #15181d;
+    --color-ink: #e4e6e9;
+    --color-muted: #959ca6;
+    --color-rule: #2a2f37;
+    --color-ai: #9db4da;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-ai text-paper;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-ai rounded-sm;
+  }
+}
+
+@utility link {
+  @apply underline decoration-rule decoration-1 underline-offset-4 transition-colors;
+
+  &:hover {
+    @apply text-ai decoration-ai;
+  }
+}
